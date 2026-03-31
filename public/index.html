@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>NutriMind AI+ | Context-Aware Nutrition Intelligence</title>
+  <meta name="description" content="NutriMind AI+ is a real-time decision intelligence system that helps you make the best possible food choices based on context, behavior, goals, and mood."/>
+
+  <!-- Tailwind CSS CDN (matches Stitch design) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts: Manrope (headlines) + Inter (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Custom Styles -->
+  <link href="style.css" rel="stylesheet"/>
+
+  <!-- Tailwind Config (from Stitch design system) -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-low": "#f2f4f6",
+            "secondary-container": "#afefb4",
+            "secondary": "#2f6a3c",
+            "surface-bright": "#f7f9fb",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#4ae176",
+            "primary": "#006e2f",
+            "inverse-primary": "#4ae176",
+            "on-error": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "inverse-on-surface": "#eff1f3",
+            "outline-variant": "#bccbb9",
+            "surface-dim": "#d8dadc",
+            "inverse-surface": "#2d3133",
+            "surface-container-high": "#e6e8ea",
+            "surface-container": "#eceef0",
+            "surface-tint": "#006e2f",
+            "secondary-fixed": "#b2f2b7",
+            "primary-container": "#22c55e",
+            "tertiary-container": "#ff8b7c",
+            "outline": "#6d7b6c",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#9e4036",
+            "error": "#ba1a1a",
+            "background": "#f7f9fb",
+            "surface": "#f7f9fb",
+            "on-background": "#191c1e",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3d4a3d",
+            "surface-variant": "#e0e3e5",
+            "primary-fixed": "#6bff8f",
+            "on-primary-container": "#004b1e"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- TOP APP BAR                                                           -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<header class="fixed top-0 w-full z-50 bg-white/60 backdrop-blur-xl shadow-sm">
+  <div class="flex items-center justify-between px-6 py-3 w-full max-w-screen-2xl mx-auto">
+    <div class="flex items-center gap-8">
+      <span class="text-xl font-bold tracking-tight text-green-700 font-headline cursor-pointer" onclick="switchView('dashboard')">NutriMind AI+</span>
+      <nav class="hidden md:flex items-center gap-6">
+        <a class="top-nav-link text-green-700 font-semibold text-sm" href="#" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</a>
+        <a class="top-nav-link text-slate-500 hover:bg-slate-100/50 transition-colors text-sm font-medium px-3 py-1 rounded-full" href="#" data-view="compare" onclick="switchView('compare')">Compare</a>
+        <a class="top-nav-link text-slate-500 hover:bg-slate-100/50 transition-colors text-sm font-medium px-3 py-1 rounded-full" href="#" data-view="chat" onclick="switchView('chat')">AI Chat</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4">
+      <button onclick="switchView('chat')" class="hidden md:flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+        Ask AI
+      </button>
+      <button onclick="openProfileModal()" class="w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary hover:bg-primary-container/50 transition-colors">
+        <span class="material-symbols-outlined">person</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="flex pt-16 min-h-screen">
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- SIDE NAVIGATION                                                       -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] w-64 bg-slate-50 sticky top-16 left-0 p-6">
+  <div class="flex items-center gap-3 mb-10 p-2 cursor-pointer" onclick="openProfileModal()">
+    <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+      <span class="material-symbols-outlined text-[28px]">person</span>
+    </div>
+    <div>
+      <h4 class="font-headline font-bold text-on-surface" id="sidebar-name">My Profile</h4>
+      <p class="text-xs text-slate-500 font-body">Health Settings</p>
+    </div>
+  </div>
+  <nav class="flex-1 space-y-2">
+    <a class="nav-link active flex items-center gap-3 px-4 py-3 font-body rounded-lg transition-all cursor-pointer" data-view="dashboard" onclick="switchView('dashboard')">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-green-50 rounded-lg transition-all font-body cursor-pointer" data-view="compare" onclick="switchView('compare')">
+      <span class="material-symbols-outlined">compare_arrows</span>
+      <span>Compare</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-green-50 rounded-lg transition-all font-body cursor-pointer" data-view="chat" onclick="switchView('chat')">
+      <span class="material-symbols-outlined">forum</span>
+      <span>AI Chat</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-green-50 rounded-lg transition-all font-body cursor-pointer" data-view="nearby" onclick="switchView('nearby')">
+      <span class="material-symbols-outlined">near_me</span>
+      <span>Nearby</span>
+    </a>
+  </nav>
+  <div class="mt-auto space-y-4 pt-6 border-t border-slate-200">
+    <button onclick="openProfileModal()" class="w-full bg-surface-container-high py-2 rounded-xl text-sm font-semibold text-on-surface hover:bg-surface-container-highest transition-colors">
+      Update Stats
+    </button>
+    <div class="space-y-1">
+      <a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-primary transition-colors cursor-pointer" onclick="openProfileModal()">
+        <span class="material-symbols-outlined text-[20px]">settings</span>
+        <span>Settings</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- MAIN CONTENT AREA                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-10 pb-32 lg:pb-10">
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- DASHBOARD VIEW                                                    -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <section id="view-dashboard" class="view-section active">
+
+    <!-- Greeting & Profile Preview -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 animate-fade-in">
+      <div>
+        <h1 class="hero-title text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-on-surface" id="greeting-text">
+          Good Afternoon 👋
+        </h1>
+        <p class="text-lg text-slate-500 mt-2 font-body max-w-md">Let's make a smarter food choice today. Your body will thank you.</p>
+      </div>
+      <div class="flex gap-4 p-4 bg-surface-container-low rounded-2xl items-center">
+        <div class="text-right">
+          <p class="text-xs font-label uppercase tracking-widest text-slate-400">Current Goal</p>
+          <p class="font-bold text-on-surface" id="goal-display">Weight: 70kg · Maintain</p>
+        </div>
+        <div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined">monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nudges Bar (dynamic) -->
+    <div id="nudges-container" class="mb-8 space-y-3"></div>
+
+    <!-- Recovery Alert (dynamic) -->
+    <div id="recovery-container" class="mb-8"></div>
+
+    <!-- Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+      <!-- Health Score & Mood -->
+      <div class="md:col-span-4 space-y-8 animate-fade-in-up delay-100">
+        <!-- Health Score Card -->
+        <div class="glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center shadow-sm">
+          <h3 class="text-slate-500 font-label text-xs uppercase tracking-widest mb-6">Today's Health Score</h3>
+          <div class="relative w-48 h-48 flex items-center justify-center">
+            <svg class="w-full h-full transform -rotate-90">
+              <circle class="progress-ring-track" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+              <circle id="health-ring" class="progress-ring-fill animate-ring" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="110" stroke-width="12" stroke-linecap="round"></circle>
+            </svg>
+            <div class="absolute flex flex-col items-center">
+              <span id="health-score-number" class="text-6xl font-extrabold font-headline text-on-surface animate-score">84</span>
+              <span id="health-score-label" class="text-sm font-medium text-primary">Optimal</span>
+            </div>
+          </div>
+          <p id="health-score-desc" class="mt-6 text-sm text-slate-500 leading-relaxed px-4">You're doing better than 78% of users with similar fitness goals today.</p>
+        </div>
+
+        <!-- Mood Selector -->
+        <div class="glass-card p-6 rounded-xl shadow-sm">
+          <h3 class="text-on-surface font-headline font-bold mb-4">How are you feeling?</h3>
+          <div class="flex flex-wrap gap-3" id="mood-selector">
+            <button onclick="setMood('tired')" class="mood-btn flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-secondary-container transition-colors rounded-full text-sm font-medium" data-mood="tired">
+              <span>😴</span> Tired
+            </button>
+            <button onclick="setMood('stressed')" class="mood-btn flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-secondary-container transition-colors rounded-full text-sm font-medium" data-mood="stressed">
+              <span>😫</span> Stressed
+            </button>
+            <button onclick="setMood('energetic')" class="mood-btn active flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" data-mood="energetic">
+              <span>💪</span> Energetic
+            </button>
+          </div>
+        </div>
+
+        <!-- Behavior Stats Mini Card -->
+        <div class="glass-card p-6 rounded-xl shadow-sm" id="behavior-card">
+          <h3 class="text-on-surface font-headline font-bold mb-4">Your Streak</h3>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 bg-primary-container/20 rounded-full flex items-center justify-center">
+              <span id="streak-count" class="text-2xl font-extrabold text-primary">0</span>
+            </div>
+            <div>
+              <p class="font-bold text-on-surface">Healthy meals in a row</p>
+              <p id="trend-text" class="text-xs text-slate-500">Start logging to build your streak!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SMART RECOMMENDATION (Hero Card) -->
+      <div class="md:col-span-8 animate-fade-in-up delay-200">
+        <div id="recommendation-card" class="relative h-full min-h-[500px] overflow-hidden rounded-xl bg-surface-container-lowest shadow-xl flex flex-col">
+          <div class="relative h-2/3 bg-gradient-to-br from-green-100 to-emerald-50 flex items-center justify-center">
+            <div class="text-center p-8">
+              <div class="w-24 h-24 mx-auto bg-primary-container/20 rounded-full flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-primary text-[48px]">restaurant</span>
+              </div>
+              <p class="text-slate-400 text-sm">Loading your personalized recommendation...</p>
+            </div>
+            <div class="absolute top-6 left-6 flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">
+              <span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">verified</span>
+              <span class="text-sm font-bold text-on-surface">SMART RECOMMENDATION</span>
+            </div>
+            <div id="rec-score-badge" class="absolute top-6 right-6 score-badge text-white w-16 h-16 rounded-full flex flex-col items-center justify-center font-bold shadow-xl border-4 border-white/20">
+              <span id="rec-score" class="text-xl">--</span>
+              <span class="text-[10px] uppercase">Score</span>
+            </div>
+          </div>
+          <div class="flex-1 p-8 flex flex-col justify-center">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <h2 id="rec-food-name" class="text-3xl font-extrabold font-headline">Loading...</h2>
+              <button id="select-meal-btn" onclick="selectRecommendedMeal()" class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform active:opacity-80">
+                Select this meal
+              </button>
+            </div>
+            <div id="rec-tags" class="flex gap-4 mb-6"></div>
+            <div class="flex items-start gap-3 bg-surface-container-low p-4 rounded-2xl">
+              <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                <span class="font-bold text-on-surface">AI Insight:</span>
+                <span id="rec-reasoning">Analyzing your context to find the perfect meal...</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up delay-300">
+        <button onclick="switchView('chat')" class="flex items-center justify-center gap-4 p-6 bg-primary-container/20 hover:bg-primary-container/30 transition-all rounded-xl group food-card">
+          <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined">chat_bubble</span>
+          </div>
+          <span class="text-lg font-bold font-headline">Ask AI</span>
+        </button>
+        <button onclick="switchView('compare')" class="flex items-center justify-center gap-4 p-6 bg-secondary-container/20 hover:bg-secondary-container/30 transition-all rounded-xl group food-card">
+          <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined">compare_arrows</span>
+          </div>
+          <span class="text-lg font-bold font-headline">Compare Foods</span>
+        </button>
+        <button onclick="switchView('nearby')" class="flex items-center justify-center gap-4 p-6 bg-slate-200/50 hover:bg-slate-200/80 transition-all rounded-xl group food-card">
+          <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined">location_on</span>
+          </div>
+          <span class="text-lg font-bold font-headline">Find Nearby</span>
+        </button>
+      </div>
+
+      <!-- MINI FOOD COMPARISON on Dashboard -->
+      <div class="md:col-span-7 animate-fade-in-up delay-400">
+        <div class="glass-card p-8 rounded-xl shadow-sm h-full">
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-extrabold font-headline">Smart Comparison</h3>
+            <span class="text-sm font-medium text-slate-500">Grilled Salmon vs Beef Burger</span>
+          </div>
+          <div class="grid grid-cols-2 gap-8 relative">
+            <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 -translate-x-1/2"></div>
+            <!-- Salmon Card -->
+            <div class="space-y-6 text-center group">
+              <div class="relative mx-auto w-28 h-28 p-1 rounded-full border-4 border-primary-container/30 group-hover:border-primary-container transition-colors shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+                <div class="w-full h-full bg-primary-container/10 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary text-[42px]">set_meal</span>
+                </div>
+              </div>
+              <h4 class="font-bold text-lg">Grilled Salmon</h4>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+                  <span class="text-xs text-slate-500 uppercase font-label">Calories</span>
+                  <span class="font-bold text-on-surface">360 kcal</span>
+                </div>
+                <div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+                  <span class="text-xs text-slate-500 uppercase font-label">Protein</span>
+                  <span class="font-bold text-on-surface">34g</span>
+                </div>
+                <div class="pt-4">
+                  <div class="text-3xl font-extrabold text-primary">88</div>
+                  <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Health Score</span>
+                </div>
+              </div>
+            </div>
+            <!-- Burger Card -->
+            <div class="space-y-6 text-center opacity-60 group">
+              <div class="mx-auto w-28 h-28 p-1 rounded-full border-4 border-transparent">
+                <div class="w-full h-full bg-slate-100 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-slate-400 text-[42px]">lunch_dining</span>
+                </div>
+              </div>
+              <h4 class="font-bold text-lg">Beef Burger</h4>
+              <div class="space-y-4">
+                <div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+                  <span class="text-xs text-slate-500 uppercase font-label">Calories</span>
+                  <span class="font-bold text-on-surface">650 kcal</span>
+                </div>
+                <div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+                  <span class="text-xs text-slate-500 uppercase font-label">Protein</span>
+                  <span class="font-bold text-on-surface">22g</span>
+                </div>
+                <div class="pt-4">
+                  <div class="text-3xl font-extrabold text-slate-400">42</div>
+                  <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Health Score</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI CHAT MINI on Dashboard -->
+      <div class="md:col-span-5 animate-fade-in-up delay-500">
+        <div class="glass-card flex flex-col rounded-xl shadow-sm h-full overflow-hidden">
+          <div class="bg-primary p-6 text-on-primary">
+            <h3 class="font-headline font-bold text-lg flex items-center gap-2">
+              <span class="material-symbols-outlined">smart_toy</span>
+              NutriMind Assistant
+            </h3>
+          </div>
+          <div class="flex-1 p-6 space-y-4 max-h-[350px] overflow-y-auto chat-scroll" id="dashboard-chat-messages">
+            <div class="flex justify-start">
+              <div class="bg-primary/10 px-4 py-3 rounded-2xl rounded-tl-none max-w-[80%] text-sm text-on-surface-variant border border-primary/20">
+                Hi! I'm your NutriMind AI assistant. Ask me anything about nutrition — like "What should I eat right now?" 🥗
+              </div>
+            </div>
+          </div>
+          <div class="p-4 border-t border-slate-100 bg-white/40">
+            <div class="relative">
+              <input id="dashboard-chat-input" class="w-full bg-white border-0 ring-1 ring-slate-200 focus:ring-2 focus:ring-primary rounded-full py-3 px-6 pr-12 text-sm placeholder:text-slate-400" placeholder='Ask something like "What should I eat right now?"' type="text" onkeydown="if(event.key==='Enter')sendDashboardChat()"/>
+              <button onclick="sendDashboardChat()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary text-on-primary rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTHY NEARBY (mini) -->
+      <div class="md:col-span-12">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-2xl font-extrabold font-headline">Healthy Nearby</h3>
+          <a class="text-primary font-bold text-sm flex items-center gap-1 hover:underline cursor-pointer" onclick="switchView('nearby')">
+            View all places <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="dashboard-nearby-places">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- COMPARE VIEW                                                      -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <section id="view-compare" class="view-section">
+    <div class="mb-10 animate-fade-in">
+      <h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Food Comparison Engine</h1>
+      <p class="text-lg text-slate-500 font-body">Compare any two foods to find the healthier choice with AI-powered analysis.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+      <!-- Food 1 Selector -->
+      <div class="glass-card p-6 rounded-xl shadow-sm">
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-3 block">Food 1</label>
+        <select id="compare-food1" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm font-body focus:ring-2 focus:ring-primary">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+      <!-- Food 2 Selector -->
+      <div class="glass-card p-6 rounded-xl shadow-sm">
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-3 block">Food 2</label>
+        <select id="compare-food2" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm font-body focus:ring-2 focus:ring-primary">
+          <!-- Populated by JS -->
+        </select>
+      </div>
+    </div>
+
+    <button onclick="runComparison()" class="w-full md:w-auto bg-primary text-on-primary px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform active:opacity-80 flex items-center gap-3 mx-auto mb-10">
+      <span class="material-symbols-outlined">compare_arrows</span>
+      Compare Now
+    </button>
+
+    <!-- Comparison Results -->
+    <div id="comparison-result" class="hidden">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- AI CHAT VIEW                                                      -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <section id="view-chat" class="view-section">
+    <div class="max-w-3xl mx-auto">
+      <div class="glass-card flex flex-col rounded-xl shadow-sm overflow-hidden" style="height: calc(100vh - 160px);">
+        <div class="bg-primary p-6 text-on-primary">
+          <h3 class="font-headline font-bold text-xl flex items-center gap-2">
+            <span class="material-symbols-outlined">smart_toy</span>
+            NutriMind AI Assistant
+          </h3>
+          <p class="text-sm text-white/70 mt-1">Powered by Google Gemini — Ask anything about nutrition, diet, or health.</p>
+        </div>
+        <div class="flex-1 p-6 space-y-4 overflow-y-auto chat-scroll" id="chat-messages">
+          <div class="flex justify-start animate-fade-in">
+            <div class="bg-primary/10 px-4 py-3 rounded-2xl rounded-tl-none max-w-[80%] text-sm text-on-surface-variant border border-primary/20">
+              Welcome to NutriMind AI! 🥗 I know your profile, goals, and mood — so my advice is personalized just for you. Try asking:<br><br>
+              • "What should I eat right now?"<br>
+              • "I feel tired, what foods help?"<br>
+              • "Compare chicken vs tofu for protein"<br>
+              • "How many calories do I need?"
+            </div>
+          </div>
+        </div>
+        <div class="p-4 border-t border-slate-100 bg-white/40">
+          <div class="relative">
+            <input id="chat-input" class="w-full bg-white border-0 ring-1 ring-slate-200 focus:ring-2 focus:ring-primary rounded-full py-4 px-6 pr-14 text-sm placeholder:text-slate-400" placeholder='Ask about nutrition, meals, health goals...' type="text" onkeydown="if(event.key==='Enter')sendChat()"/>
+            <button onclick="sendChat()" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary text-on-primary rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined">arrow_upward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- NEARBY VIEW                                                       -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <section id="view-nearby" class="view-section">
+    <div class="mb-10 animate-fade-in">
+      <h1 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Healthy Places Nearby</h1>
+      <p class="text-lg text-slate-500 font-body">Discover restaurants and cafes serving nutritious meals near you.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="nearby-places-full">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- BOTTOM NAV (Mobile)                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 backdrop-blur-lg shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50 rounded-t-[2rem]">
+  <a class="bottom-nav-link active flex flex-col items-center justify-center rounded-full px-5 py-2 active:scale-90 transition-transform cursor-pointer" data-view="dashboard" onclick="switchView('dashboard')">
+    <span class="material-symbols-outlined">dashboard</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Dashboard</span>
+  </a>
+  <a class="bottom-nav-link flex flex-col items-center justify-center text-slate-400 active:scale-90 transition-transform cursor-pointer" data-view="compare" onclick="switchView('compare')">
+    <span class="material-symbols-outlined">compare_arrows</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Compare</span>
+  </a>
+  <a class="bottom-nav-link flex flex-col items-center justify-center text-slate-400 active:scale-90 transition-transform cursor-pointer" data-view="chat" onclick="switchView('chat')">
+    <span class="material-symbols-outlined">forum</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">AI Chat</span>
+  </a>
+  <a class="bottom-nav-link flex flex-col items-center justify-center text-slate-400 active:scale-90 transition-transform cursor-pointer" data-view="nearby" onclick="switchView('nearby')">
+    <span class="material-symbols-outlined">near_me</span>
+    <span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Nearby</span>
+  </a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!-- PROFILE MODAL                                                         -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div id="profile-modal" class="fixed inset-0 z-[100] hidden items-center justify-center modal-overlay">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 p-8 animate-fade-in-up max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl font-extrabold font-headline">Your Profile</h2>
+      <button onclick="closeProfileModal()" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-red-100 transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form id="profile-form" onsubmit="saveProfile(event)" class="space-y-6">
+      <div>
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Name</label>
+        <input id="profile-name" type="text" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="Alex" value="Alex"/>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Age</label>
+          <input id="profile-age" type="number" min="10" max="120" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="25" value="25"/>
+        </div>
+        <div>
+          <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Weight (kg)</label>
+          <input id="profile-weight" type="number" min="20" max="300" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="72" value="72"/>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Goal</label>
+        <select id="profile-goal" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary">
+          <option value="maintain">Maintain Weight</option>
+          <option value="lose">Lose Weight</option>
+          <option value="gain">Gain Muscle</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Diet Type</label>
+        <select id="profile-dietType" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary">
+          <option value="none">No Restriction</option>
+          <option value="vegan">Vegan</option>
+          <option value="keto">Keto / Low-Carb</option>
+          <option value="high-protein">High Protein</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500 uppercase tracking-widest font-label mb-2 block">Budget</label>
+        <select id="profile-budget" class="w-full bg-surface-container-low border-0 rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary">
+          <option value="low">Budget ($5–$10)</option>
+          <option value="medium" selected>Moderate ($10–$18)</option>
+          <option value="high">Premium ($18–$30)</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full bg-primary text-on-primary py-4 rounded-full font-bold text-lg hover:scale-[1.02] transition-transform active:opacity-80">
+        Save Profile
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

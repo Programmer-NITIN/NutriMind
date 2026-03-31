@@ -1,0 +1,251 @@
+/* ─── NutriMind AI+ — Custom Styles ──────────────────────────────────────── */
+/* Layered on top of Tailwind. Handles animations, glass effects, and polish. */
+
+/* ─── Glass Card Effect ─────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Material Symbols Config ───────────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────────────── */
+body {
+  background-color: #f7f9fb;
+  font-family: 'Inter', sans-serif;
+  color: #191c1e;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.3); }
+  50%      { box-shadow: 0 0 20px 6px rgba(34, 197, 94, 0.15); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-4px); }
+}
+
+@keyframes scoreCountUp {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ringDraw {
+  from { stroke-dashoffset: 553; }
+}
+
+/* ─── Animation Utilities ───────────────────────────────────────────────── */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out both;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.5s ease-out both;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.5s ease-out both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-score {
+  animation: scoreCountUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-ring {
+  animation: ringDraw 1.5s ease-out both;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* ─── Chat Typing Indicator ─────────────────────────────────────────────── */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #006e2f;
+  animation: typing-dot 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Loading Shimmer ───────────────────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────── */
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 110, 47, 0.2);
+  border-radius: 10px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 110, 47, 0.4);
+}
+
+/* ─── Modal Overlay ─────────────────────────────────────────────────────── */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ─── Progress Ring ─────────────────────────────────────────────────────── */
+.progress-ring-track {
+  stroke: #e0e3e5;
+  opacity: 0.3;
+}
+
+.progress-ring-fill {
+  stroke: #22c55e;
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+/* ─── Score Badge ───────────────────────────────────────────────────────── */
+.score-badge {
+  background: linear-gradient(135deg, #006e2f, #22c55e);
+}
+
+/* ─── Food Card Hover ───────────────────────────────────────────────────── */
+.food-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Mood Button Active State ──────────────────────────────────────────── */
+.mood-btn.active {
+  background-color: #22c55e;
+  color: #004b1e;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+}
+
+/* ─── Nudge Card ────────────────────────────────────────────────────────── */
+.nudge-card {
+  border-left: 4px solid;
+  transition: all 0.3s ease;
+}
+
+.nudge-card.warning { border-color: #f59e0b; background: rgba(245, 158, 11, 0.05); }
+.nudge-card.alert   { border-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+.nudge-card.caution { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.05); }
+.nudge-card.info    { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
+
+/* ─── Nav Link Active State ─────────────────────────────────────────────── */
+.nav-link.active {
+  color: #15803d;
+  font-weight: 700;
+  border-right: 4px solid #22c55e;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.bottom-nav-link.active {
+  background: rgba(34, 197, 94, 0.1);
+  color: #166534;
+}
+
+/* ─── View Sections ─────────────────────────────────────────────────────── */
+.view-section {
+  display: none;
+}
+
+.view-section.active {
+  display: block;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ─── Comparison Winner Highlight ───────────────────────────────────────── */
+.comparison-winner {
+  border: 3px solid #22c55e;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.comparison-loser {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+}
+
+/* ─── Recovery Alert ────────────────────────────────────────────────────── */
+.recovery-alert {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+/* ─── Responsive Adjustments ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem !important;
+  }
+}
+
+/* ─── Print Styles ──────────────────────────────────────────────────────── */
+@media print {
+  header, aside, nav, .modal-overlay { display: none !important; }
+  body { background: white; }
+}

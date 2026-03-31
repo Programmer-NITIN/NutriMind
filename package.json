@@ -1,0 +1,17 @@
+{
+  "name": "nutrimind-ai-plus",
+  "version": "1.0.0",
+  "description": "NutriMind AI+ — Context-Aware Nutrition Intelligence System",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "keywords": ["nutrition", "ai", "gemini", "health", "food"],
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0"
+  }
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriMind AI+ | Main Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-low": "#f2f4f6",
+                "secondary-container": "#afefb4",
+                "secondary": "#2f6a3c",
+                "surface-bright": "#f7f9fb",
+                "on-primary": "#ffffff",
+                "primary-fixed-dim": "#4ae176",
+                "primary": "#006e2f",
+                "inverse-primary": "#4ae176",
+                "on-error": "#ffffff",
+                "on-tertiary-fixed": "#410001",
+                "surface-container-highest": "#e0e3e5",
+                "inverse-on-surface": "#eff1f3",
+                "outline-variant": "#bccbb9",
+                "surface-dim": "#d8dadc",
+                "inverse-surface": "#2d3133",
+                "surface-container-high": "#e6e8ea",
+                "on-secondary-fixed-variant": "#145126",
+                "surface-container": "#eceef0",
+                "surface-tint": "#006e2f",
+                "tertiary-fixed-dim": "#ffb4a9",
+                "secondary-fixed": "#b2f2b7",
+                "tertiary-fixed": "#ffdad5",
+                "primary-container": "#22c55e",
+                "tertiary-container": "#ff8b7c",
+                "outline": "#6d7b6c",
+                "surface-container-lowest": "#ffffff",
+                "tertiary": "#9e4036",
+                "error": "#ba1a1a",
+                "on-secondary-fixed": "#002109",
+                "on-secondary-container": "#346e40",
+                "on-tertiary-container": "#76231b",
+                "on-primary-fixed-variant": "#005321",
+                "background": "#f7f9fb",
+                "surface": "#f7f9fb",
+                "on-error-container": "#93000a",
+                "secondary-fixed-dim": "#96d59d",
+                "on-tertiary-fixed-variant": "#7f2a21",
+                "on-background": "#191c1e",
+                "error-container": "#ffdad6",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#191c1e",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#002109",
+                "on-surface-variant": "#3d4a3d",
+                "surface-variant": "#e0e3e5",
+                "primary-fixed": "#6bff8f",
+                "on-primary-container": "#004b1e"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+            color: #191c1e;
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-3 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-green-700 dark:text-green-400 font-headline">NutriMind AI+</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-green-700 dark:text-green-400 font-semibold text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors text-sm font-medium px-3 py-1 rounded-full" href="#">Explore</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors text-sm font-medium px-3 py-1 rounded-full" href="#">Community</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-primary-container text-on-primary-container px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
+                    Ask AI
+                </button>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full border-2 border-white object-cover" data-alt="Close-up portrait of a professional man with a friendly smile, clean studio background, soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYweS-SdD7e2AR61oe6GKIzOcyACb2-ImKeRiYELTUIJ4BKgmYUayyUNEMz3t4MRRcRTDeNcx7ih2g6pNtSwR7TsZsNQwumGpaPAdkXuzoSGzpeVTwNHQzwg7oGL-NryQlcerrgpkjgGxqIUHteaPWIHrQHRuGWP5jLhiVqsHyPW2IaBjxacl0fUFLfT1_IXYzwII5CPFn93_8URrp7iT86K_Ac9EXJzk5AW9Tb_pVJH79hC6CSuPyuz-EoqH16jKrs7JhppD3U8s"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-[calc(100vh-64px)] w-64 bg-slate-50 dark:bg-slate-950 sticky top-16 left-0 p-6">
+<div class="flex items-center gap-3 mb-10 p-2">
+<img alt="User profile" class="w-12 h-12 rounded-xl object-cover" data-alt="Professional headshot of a user with minimalist background for profile preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSMHAYq87TnE7IwGPgzYuDM0qJ5z_1flPz2P1m047v40tNZ6f4N9hc68T2xYL9RWTluQNu8bBwoz62AfABlQo79a3ujtNQ0pBoncfkJyefe3TZhlYfLRCkxLDmSTcDVycYz4u2IqfF1Y7JzGTCQ3XwDMbBPSjATJg-vBXT_gYvc7bHQQEQjRUgmCPFUlyugLaeR-_yJ5p7N5t7BNxDLlYtyv1g69wBDTwQ-RRQyMQ_PieeI1gNSqWsR8Gcvd5PA3FgScF_wrOKPz0"/>
+<div>
+<h4 class="font-headline font-bold text-on-surface">My Profile</h4>
+<p class="text-xs text-slate-500 font-body">Health Settings</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-green-700 dark:text-green-300 font-bold border-r-4 border-green-500 bg-green-50/50 font-body" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all font-body" href="#">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span>Compare</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all font-body" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span>AI Chat</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-green-50 dark:hover:bg-green-900/20 rounded-lg transition-all font-body" href="#">
+<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+<span>Nearby</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full bg-surface-container-high py-2 rounded-xl text-sm font-semibold text-on-surface hover:bg-surface-container-highest transition-colors">
+                    Update Stats
+                </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 text-sm hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-10 pb-32 lg:pb-10">
+<!-- Greeting & Profile Preview -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-on-surface">
+                        Good Afternoon, Alex 👋
+                    </h1>
+<p class="text-lg text-slate-500 mt-2 font-body max-w-md">Let’s make a smarter food choice today. Your body will thank you.</p>
+</div>
+<div class="flex gap-4 p-4 bg-surface-container-low rounded-2xl items-center">
+<div class="text-right">
+<p class="text-xs font-label uppercase tracking-widest text-slate-400">Current Goal</p>
+<p class="font-bold text-on-surface">Weight: 72kg · Maintain</p>
+</div>
+<div class="w-12 h-12 bg-primary-container/20 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Health Score & Mood -->
+<div class="md:col-span-4 space-y-8">
+<!-- Health Score Card -->
+<div class="glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center shadow-sm">
+<h3 class="text-slate-500 font-label text-xs uppercase tracking-widest mb-6">Today's Health Score</h3>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest/30" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary-container rounded-full" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="88.47" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-6xl font-extrabold font-headline text-on-surface">84</span>
+<span class="text-sm font-medium text-primary">Optimal</span>
+</div>
+</div>
+<p class="mt-6 text-sm text-slate-500 leading-relaxed px-4">You're doing better than 78% of users with similar fitness goals today.</p>
+</div>
+<!-- Mood Selector -->
+<div class="glass-card p-6 rounded-xl shadow-sm">
+<h3 class="text-on-surface font-headline font-bold mb-4">How are you feeling?</h3>
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-secondary-container transition-colors rounded-full text-sm font-medium">
+<span>😴</span> Tired
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-low hover:bg-secondary-container transition-colors rounded-full text-sm font-medium">
+<span>😫</span> Stressed
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary-container text-on-primary-container rounded-full text-sm font-bold shadow-md">
+<span>💪</span> Energetic
+                            </button>
+</div>
+</div>
+</div>
+<!-- SMART RECOMMENDATION (Hero Card) -->
+<div class="md:col-span-8">
+<div class="relative h-full min-h-[500px] overflow-hidden rounded-xl bg-surface-container-lowest shadow-xl flex flex-col">
+<div class="relative h-2/3">
+<img alt="Quinoa &amp; Avocado Power Bowl" class="w-full h-full object-cover" data-alt="Gourmet quinoa bowl with sliced avocado, cherry tomatoes, kale, and toasted seeds, vibrant colors, shallow depth of field, natural sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTqxblW019fwguwuoFudn-fy7OonKU9CxX9KyF-qvZ_7jfGTVRoTA8AtURbyCF5l5-CFQKwwcHaW1VN6BeX5y4U53FujmMK_MZ5Y3Vaknh0AAMaMN6zDnBOa9w78RK_cyfyKDOIrm4V8mfHL2MP8KkK5sCJvh8RI7jqYDWqlk1_kCeo3QeY_PwT67QdBi2IWFuWGwhPGKSwAIL15FhppsHa5fCZpW_VlBUzrR1wxs6TqmlOG47tJCymOi8JmOByN20v-jgVzMlBbw"/>
+<div class="absolute top-6 left-6 flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-green-600" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-bold text-on-surface">SMART RECOMMENDATION</span>
+</div>
+<div class="absolute top-6 right-6 bg-primary-container text-on-primary-container w-16 h-16 rounded-full flex flex-col items-center justify-center font-bold shadow-xl border-4 border-white/20">
+<span class="text-xl">92</span>
+<span class="text-[10px] uppercase">Score</span>
+</div>
+</div>
+<div class="flex-1 p-8 flex flex-col justify-center">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+<h2 class="text-3xl font-extrabold font-headline">Quinoa &amp; Avocado Power Bowl</h2>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:scale-105 transition-transform active:opacity-80">
+                                    Select this meal
+                                </button>
+</div>
+<div class="flex gap-4 mb-6">
+<div class="bg-primary/10 px-3 py-1 rounded-lg text-primary text-xs font-bold">High Protein</div>
+<div class="bg-secondary/10 px-3 py-1 rounded-lg text-secondary text-xs font-bold">Low GI</div>
+<div class="bg-amber-100 px-3 py-1 rounded-lg text-amber-700 text-xs font-bold">Heart Healthy</div>
+</div>
+<div class="flex items-start gap-3 bg-surface-container-low p-4 rounded-2xl">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<p class="text-slate-600 text-sm leading-relaxed">
+<span class="font-bold text-on-surface">AI Insight:</span> This bowl contains complex carbohydrates to sustain your afternoon energy levels and healthy fats from avocado to keep you satiated until dinner.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- QUICK ACTIONS -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<button class="flex items-center justify-center gap-4 p-6 bg-primary-container/20 hover:bg-primary-container/30 transition-all rounded-xl group">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">chat_bubble</span>
+</div>
+<span class="text-lg font-bold font-headline">Ask AI</span>
+</button>
+<button class="flex items-center justify-center gap-4 p-6 bg-secondary-container/20 hover:bg-secondary-container/30 transition-all rounded-xl group">
+<div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-on-primary shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">compare_arrows</span>
+</div>
+<span class="text-lg font-bold font-headline">Compare Foods</span>
+</button>
+<button class="flex items-center justify-center gap-4 p-6 bg-slate-200/50 hover:bg-slate-200/80 transition-all rounded-xl group">
+<div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<span class="text-lg font-bold font-headline">Find Nearby</span>
+</button>
+</div>
+<!-- FOOD COMPARISON -->
+<div class="md:col-span-7">
+<div class="glass-card p-8 rounded-xl shadow-sm h-full">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-extrabold font-headline">Smart Comparison</h3>
+<span class="text-sm font-medium text-slate-500">Grilled Salmon vs Beef Burger</span>
+</div>
+<div class="grid grid-cols-2 gap-8 relative">
+<div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 -translate-x-1/2"></div>
+<!-- Salmon Card -->
+<div class="space-y-6 text-center group">
+<div class="relative mx-auto w-32 h-32 p-1 rounded-full border-4 border-primary-container/30 group-hover:border-primary-container transition-colors shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+<img alt="Grilled Salmon" class="w-full h-full object-cover rounded-full" data-alt="Pan-seared salmon fillet with crispy skin, lemon slice, and sprig of dill on a clean white plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkPPrBeaQlIpcdNvRjkS4vFQCXv4J44uyvfl8bIWqkVSa0GZaELorPcgtddC6LSp3KwUbtn9VQoJsiMzC6T1XRzgGeyHtTxwy01w3zatcuvaJwuA2DBUnAcoPYF3DcYGIIAx1EVLM0naFYb-Lco85WC2nluFwlRlPSF1CFXDudRueQ-N2Pbn5z4VWWr7snmTcA1gPflu5U-ZigwXnxyfPhznXm7P54wbZKZM_fKUNdLgo7fvIKuzgwhx77ZjM11lx6dfO2uhYJAEQ"/>
+</div>
+<h4 class="font-bold text-lg">Grilled Salmon</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+<span class="text-xs text-slate-500 uppercase font-label">Calories</span>
+<span class="font-bold text-on-surface">360 kcal</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+<span class="text-xs text-slate-500 uppercase font-label">Protein</span>
+<span class="font-bold text-on-surface">34g</span>
+</div>
+<div class="pt-4">
+<div class="text-3xl font-extrabold text-primary">88</div>
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Health Score</span>
+</div>
+</div>
+</div>
+<!-- Burger Card -->
+<div class="space-y-6 text-center opacity-60 group">
+<div class="mx-auto w-32 h-32 p-1 rounded-full border-4 border-transparent">
+<img alt="Beef Burger" class="w-full h-full object-cover rounded-full grayscale-[0.5]" data-alt="Classic beef burger with melting cheese, lettuce, and tomato on a toasted bun, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCie57ndNRoZH--EgMg72xF5_ysUCzGkl7jw6vYgc7GZt7A2mEf5ZWEAJ8zRvzK-xpUEUlH7Hz3mgz1VJgh5AE4m3fxZDw-zd3yENPd1B56FwlnplAqbRDpWwYID4XkWKCBgDD_--N4gLFo7_iHlVotR4pCzmJUnkRnGTxXbbmLb3Fbnuh08GPZsp0bN6MGUT669VG3IzftGf01kE5cQXOQfHuw_TV4nhlN_ua-MftCI_0LZOhWi-G_QSOuOM0d2S0-89aYxF2I8AE"/>
+</div>
+<h4 class="font-bold text-lg">Beef Burger</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+<span class="text-xs text-slate-500 uppercase font-label">Calories</span>
+<span class="font-bold text-on-surface">650 kcal</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container px-4 py-2 rounded-lg">
+<span class="text-xs text-slate-500 uppercase font-label">Protein</span>
+<span class="font-bold text-on-surface">22g</span>
+</div>
+<div class="pt-4">
+<div class="text-3xl font-extrabold text-slate-400">42</div>
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Health Score</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI CHAT SECTION -->
+<div class="md:col-span-5">
+<div class="glass-card flex flex-col rounded-xl shadow-sm h-full overflow-hidden">
+<div class="bg-primary p-6 text-on-primary">
+<h3 class="font-headline font-bold text-lg flex items-center gap-2">
+<span class="material-symbols-outlined">smart_toy</span>
+                                NutriMind Assistant
+                            </h3>
+</div>
+<div class="flex-1 p-6 space-y-4 max-h-[350px] overflow-y-auto">
+<!-- User Message -->
+<div class="flex justify-end">
+<div class="bg-surface-container-high px-4 py-3 rounded-2xl rounded-tr-none max-w-[80%] text-sm text-on-surface">
+                                    What's a good post-workout snack that isn't just a protein bar?
+                                </div>
+</div>
+<!-- AI Response -->
+<div class="flex justify-start">
+<div class="bg-primary/10 px-4 py-3 rounded-2xl rounded-tl-none max-w-[80%] text-sm text-on-surface-variant border border-primary/20">
+                                    Greek yogurt with a handful of walnuts and berries is excellent. It provides high-quality protein and antioxidants for muscle recovery!
+                                </div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-100 bg-white/40">
+<div class="relative">
+<input class="w-full bg-white border-0 ring-1 ring-slate-200 focus:ring-2 focus:ring-primary rounded-full py-3 px-6 pr-12 text-sm placeholder:text-slate-400" placeholder='Ask something like "What should I eat right now?"' type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary text-on-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- LOCATION-BASED FOOD -->
+<div class="md:col-span-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-2xl font-extrabold font-headline">Healthy Nearby</h3>
+<a class="text-primary font-bold text-sm flex items-center gap-1 hover:underline" href="#">
+                            View all places <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Place 1 -->
+<div class="glass-card overflow-hidden rounded-xl flex shadow-sm group">
+<div class="w-40 h-40 shrink-0">
+<img alt="The Salad Project" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Interior of a modern healthy food cafe with hanging plants, wooden furniture, and clean bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa1uUNsXs9-NTS5Nv-_Ko3NYz-TtbnBufcVHSDDbXomjIamooNYTzlOlyhgT2xWN3RdfLB8yhGUpKgJ4pHM5czTHrpHzG0HPbj1PKTRAsCXSelWsyNZIzoypKpNrG6coGiT5dSK9Xh3zxCCgJaG5bi5ImCqsVaEeqpJFOQTqtc8m1sV6IHn_SgJI78P2GTTLit_hRSRmQzMKoX6x3_WGRRV7-PJzJrI2AuaNILb6MyHubRJu2Am9FeLXvDo5mDIlXI4CEOCbGfgbk"/>
+</div>
+<div class="p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-lg text-on-surface">The Salad Project</h4>
+<div class="flex items-center text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold ml-1">4.8</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 mt-1">0.4 miles away • Open until 10 PM</p>
+</div>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded text-slate-600">KETO</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded text-slate-600">VEGAN</span>
+</div>
+</div>
+</div>
+<!-- Place 2 -->
+<div class="glass-card overflow-hidden rounded-xl flex shadow-sm group">
+<div class="w-40 h-40 shrink-0">
+<img alt="Organic Fuel Kitchen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Top view of an organized kitchen counter with fresh organic vegetables and healthy meal prep containers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVJSV1bhFXNzaak5f_wCRFN_P9nIkCXaKGn85amMot7RFld7aejXsPYtdgO1Ikc4SSZNa91StNpHqRGg-fXzBxDqLz3YFRTv4NnvHY17K2kvnp_pc4J6wViIE6ZeiOtbJnXBXednZDbGsO93m4JuojQTPFoHLLmX1r90lbuZccv5osNU_ufW89iPkP0Go8IDv2DUdwKkep2tSyjyr4AozzHR9kYfZWKn5POZOo2WbZYjJ9eGCGhtWMETqvzHDYOwnhJZcVpO9TzyY"/>
+</div>
+<div class="p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-lg text-on-surface">Organic Fuel Kitchen</h4>
+<div class="flex items-center text-amber-500">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-sm font-bold ml-1">4.9</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 mt-1">1.2 miles away • Free Delivery</p>
+</div>
+<div class="flex gap-2">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded text-slate-600">ORGANIC</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded text-slate-600">GLUTEN-FREE</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50 rounded-t-[3rem]">
+<a class="flex flex-col items-center justify-center bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-100 rounded-full px-5 py-2 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Compare</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">AI Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+<span class="text-[10px] font-semibold uppercase tracking-wider mt-1 font-body">Nearby</span>
+</a>
+</nav>
+</body></html>
